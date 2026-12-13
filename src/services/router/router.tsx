@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createHashRouter, RouterProvider } from 'react-router-dom';
 import { AppRoute } from '../../const';
 import { Cities } from '../../pages/cities/cities';
 import { Favorites } from '../../pages/favorites/favorites';
@@ -8,7 +8,7 @@ import { Offer } from '../../pages/offer/offer';
 import { NotFound } from '../../components/main/errors/not-found/not-found';
 
 function Router() {
-  const router = createBrowserRouter([
+  const router = createHashRouter([
     {
       errorElement: <NotFound />,
       children: [

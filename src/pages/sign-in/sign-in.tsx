@@ -1,7 +1,8 @@
+import { isDemo } from '../../services/demo-storage';
 import { FormEvent, useRef } from 'react';
 import { Header } from '../../components/header/header';
 import { useChangeTitle } from '../../hooks/title';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { dispatch, store } from '../../store/store';
 import { AppRoute, CITIES } from '../../const';
 import { loginAction } from '../../store/api-actions/auth-actions';
@@ -15,7 +16,6 @@ function SignIn(): JSX.Element {
   const passwordRef = useRef<HTMLInputElement | null>(null);
   const city = getRandomCity(CITIES);
 
-  const navigate = useNavigate();
 
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
@@ -62,6 +62,7 @@ function SignIn(): JSX.Element {
                   className="login__input form__input"
                   type="email"
                   name="email"
+                  defaultValue={isDemo ? 'guest@example.com' : undefined}
                   placeholder="Email"
                   pattern="^\S+@\S+\.\S+$"
                   required
@@ -74,13 +75,14 @@ function SignIn(): JSX.Element {
                   className="login__input form__input"
                   type="password"
                   name="password"
+                  defaultValue={isDemo ? 'demo123' : undefined}
+                  required
                   placeholder="Password"
                   pattern="(?=.*\d)(?=.*[a-zA-Z]).{2,}"
                   title="Пароль не может быть короче двух символов и должен содержать хотя бы одну цифру и одну латинскую букву."
                 />
               </div>
               <button
-                onSubmit={() => navigate(AppRoute.Main)}
                 className="login__submit form__submit button"
                 type="submit"
               >

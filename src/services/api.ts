@@ -1,3 +1,5 @@
+import { isDemo } from './demo-storage';
+import { adapter } from './demo-api';
 import axios, { AxiosInstance, isAxiosError } from 'axios';
 import { getToken } from './token';
 import toast from 'react-hot-toast';
@@ -7,6 +9,7 @@ const TIMEOUT = 5000;
 
 const createAPI = (): AxiosInstance => {
   const api = axios.create({
+    ...(isDemo ? { adapter } : {}),
     baseURL: BASE_URL,
     timeout: TIMEOUT,
   });
@@ -31,6 +34,7 @@ const createAPI = (): AxiosInstance => {
         toast.error('Server error');
       }
     }
+    return Promise.reject(error);
   });
 
   return api;

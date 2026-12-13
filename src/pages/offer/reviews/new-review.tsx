@@ -5,11 +5,6 @@ import { activeSelectors } from '../../../store/slices/active-slice';
 import { useAppDispatch, useAppSelector } from '../../../hooks/store';
 import toast from 'react-hot-toast';
 
-type NewReviewProps = HTMLFormElement & {
-  rating: HTMLInputElement;
-  review: HTMLFormElement;
-};
-
 const INITIAL = {
   rating: 0,
   review: '',
@@ -29,8 +24,6 @@ export function NewReview() {
 
   const formRef = useRef<HTMLFormElement>(null);
 
-  const ratingRef = useRef<HTMLInputElement | null>(null);
-  const commentRef = useRef<HTMLTextAreaElement | null>(null);
   const dispatch = useAppDispatch();
 
   const handleError = () => {
@@ -45,19 +38,9 @@ export function NewReview() {
     return 'Review send successfully';
   };
 
-  const handleFormInput = (evt: React.ChangeEvent<NewReviewProps>) => {
-    const name = evt.target.name;
-    let value: string | number = evt.target.value as string;
-
-    if (name === 'rating') {
-      value = Number(value);
-    }
-    setReviewForm({ ...reviewForm, [name]: value });
-  };
-
   const isValid = isValidReview(reviewForm);
 
-  const handleFormSubmit = (evt: React.FormEvent<NewReviewProps>) => {
+  const handleFormSubmit = (evt: React.FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
     setFormDisabled(true);
 
@@ -82,7 +65,6 @@ export function NewReview() {
       className="reviews__form form"
       action="#"
       method="post"
-      onInput={handleFormInput}
       onSubmit={handleFormSubmit}
       ref={formRef}
     >
@@ -95,10 +77,11 @@ export function NewReview() {
             <input
               className="form__rating-input visually-hidden"
               name="rating"
-              defaultValue={star.value}
+              value={star.value}
+              checked={reviewForm.rating === Number(star.value)}
+              onChange={() => setReviewForm((previous) => ({ ...previous, rating: Number(star.value) }))}
               id={`${star.value}-stars`}
               type="radio"
-              ref={ratingRef}
               disabled={isFormDisabled}
             />
             <label
@@ -114,7 +97,7 @@ export function NewReview() {
         ))}
       </div>
       <textarea
-        ref={commentRef}
+        onChange={(event) => setReviewForm((previous) => ({ ...previous, review: event.target.value }))}
         value={reviewForm.review}
         className="reviews__textarea form__textarea"
         id="review"
