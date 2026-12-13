@@ -45,8 +45,8 @@ enum AppRoute {
 }
 
 enum MapMarker {
-  DefaultMarker = '/img/pin.svg',
-  ActiveMarker = '/img/pin-active.svg',
+  DefaultMarker = 'img/pin.svg',
+  ActiveMarker = 'img/pin-active.svg',
 }
 
 enum AuthStatus {

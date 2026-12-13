@@ -1,102 +1,85 @@
-![Six Cities](docs/screenshot.jpg)
-
 # Six Cities
 
-A rental search for six European cities with a map, offer pages, reviews and favourites. React
-18 with Redux Toolkit and React Router, written in TypeScript and built with Vite.
+<img src="docs/screenshot.jpg" width="100%" alt="Six Cities learning project in the browser">
 
-This is a training project, the third of three I built at HTML Academy in 2024. I wrote it from
-July to September 2024 on the course
-[React. Complex client application development](https://htmlacademy.ru/intensive/react), and
-mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. The
-markup and styles came with the task. The reviewed original lives in
-[htmlacademy-react/2483435-six-cities-16](https://github.com/htmlacademy-react/2483435-six-cities-16).
+---
 
-[How it works](#how-it-works) · [Run locally](#run-locally)
+Six Cities is an HTML Academy training project for the browser: compare places to stay in six European cities, explore their locations, and save favourites. Kept in my portfolio as an example of my early web development work.
+
+[![CI](https://github.com/murpiano/_six-cities/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_six-cities/actions/workflows/check.yml)
+
+[Demo](https://murpiano.github.io/_six-cities/)
+
+[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 
-Pick one of six cities (Paris, Cologne, Brussels, Amsterdam, Hamburg, Dusseldorf) and browse its
-offers next to a map. Sort them by popularity, by price in either direction or by rating. Hover a
-card to highlight its pin. Open an offer to see up to six photos, the host, the ten newest
-reviews and three places nearby on a map. Sign in with an email and a password of at least one
-letter and one digit to bookmark offers,
-see them grouped by city on the favourites page, and leave a review of 50 to 300 characters with
-a star rating.
+- Switch between six cities and compare offers on an interactive map.
+- Sort places by price or rating, and open photos, amenities, host details, and nearby offers.
+- Sign in to the local demonstration and keep a list of favourites.
+- Write a review with a star rating; favourites and reviews survive a page reload.
 
 ## How it works
 
-### State
+### Learning background
 
-The store in `src/store/store.ts` has five slices: offers, the active city and sort, the user,
-favourites and errors. Every request is a thunk in `src/store/api-actions/`, and the axios
-instance comes in as the thunk's extra argument, so components never import axios. Sorting is a
-memoized selector in `offers-selectors.ts`: it filters by city first and sorts a copy, which
-leaves the stored list in server order.
+This is the third of three projects I built at HTML Academy in 2024, written from July to September on the course [React. Complex client application development](https://htmlacademy.ru/intensive/react). Mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. HTML Academy supplied the markup, styles, and image assets; I implemented the application.
 
-### Auth
+The reviewed original is preserved in [htmlacademy-react/2483435-six-cities-16](https://github.com/htmlacademy-react/2483435-six-cities-16). This portfolio copy includes maintenance fixes and an independent demo. The demo builds from this repository's current `main` branch.
 
-On login the server returns a token. `src/services/token.ts` stores it in `localStorage` under
-`six-cities-token`, and a request interceptor adds it to every call as `x-token`. Routes in
-`src/services/router/private-route.tsx` come from one factory: the favourites page needs a signed
-in user, the login page needs a signed out one, and while the status is still unknown both show a
-loader instead of redirecting too early.
+### Offers, maps, and saved places
 
-### Map
+React and TypeScript render the pages. Redux Toolkit holds offers, the current city, favourites, and user state; Axios connects the data layer. Leaflet displays OpenStreetMap tiles. The demo bundles 24 fictional offers using the original image assets. A local API adapter stores favourites and reviews in browser storage.
 
-`src/components/map/use-map.tsx` creates the Leaflet map once per container and keeps it in
-state. Changing the city only calls `setView`. Markers live in a separate layer group that is
-removed and rebuilt when the offers or the hovered card change, so the tile layer is never
-recreated.
+The demonstration works without the training API. Its notice identifies the sample data. Add `?source=api` before the URL's `#` to use the original academy API instead; its availability is outside this project's control. Hash routes keep internal pages working when refreshed on GitHub Pages.
 
-## Run locally
+## Install
+
+### For users
+
+[Demo](https://murpiano.github.io/_six-cities/)
+
+Choose a city, open a place, or sign in with `guest@example.com` and `demo123` to try favourites and reviews. The interface is in English. No real account or reservation is created.
+
+### For developers
+
+Use Node.js 22 and npm. The existing React 18 and Vite toolchain is retained.
 
 ```bash
 git clone https://github.com/murpiano/_six-cities.git
 cd _six-cities
-npm install
-
-npm start         # Vite dev server
-npm run lint      # ESLint with the academy config
-npm run format    # Biome formatter over src/
-npm run build     # type check and production build into dist/
-npm test          # Vitest, finds no tests
+npm ci
+npm start
 ```
 
-The project was written on Node 20 (see `volta` in `package.json`) and also builds on Node 24.
+Open `http://localhost:5173/_six-cities/`. To build and preview:
 
-There are no tests yet, `npm test` passes because of `--passWithNoTests`. In the academy
-repository `.github/workflows/check.yml` ran `npm test` and the linter on every pull request.
-Data comes from `https://16.design.htmlacademy.pro/six-cities`.
-
-## Where things live
-
-```text
-src/
-├── index.tsx     checks the saved token and mounts the app
-├── components/   header, offer card, favourite button, rating, map
-├── pages/        cities, offer, favourites, sign-in
-├── services/     axios instance, token storage, router
-├── store/        slices, selectors and thunks
-├── hooks/        typed Redux hooks, page title
-├── types/        shared types
-└── utils/        sorting and string helpers
+```bash
+npm run build
+npm run preview
 ```
 
-Pages are routes, components are what more than one page uses. Anything that talks to the
-server goes through `store/`.
+The production output is `dist/`.
+
+## Testing
+
+```bash
+npm run lint
+npm test -- --run --threads false
+npm run build
+```
+
+GitHub Actions runs lint, tests, and build for pull requests and publishes successful builds from `main` to GitHub Pages. After a successful publication it removes obsolete deployment records, keeping only the current demo.
+
+Automated tests cover local favourites, reviews, validation, and storage write failures. Browser checks cover city selection, offer pages, login, favourites, review submission, and reload persistence.
 
 ## Rough edges
 
-- The map tiles come from CARTO, which now answers without an API key with a watermark tile.
-  The map shows "API key required" instead of streets. The screenshot above was taken with
-  OpenStreetMap tiles swapped in.
-- The response interceptor in `src/services/api.ts` shows a toast and returns nothing, so a
-  failed request resolves with `undefined`. The thunks then fail on destructuring the response,
-  which is why the error states still work, but the real status code is lost.
-- The academy GitHub Pages build opens as a blank page, so there is no live demo.
-- The whole app depends on the academy server.
+- Listings, hosts, and reviews in the demo are examples, not real rental availability. No accommodation can be booked.
+- Map tiles require an internet connection. The original layout is designed for desktop browsers.
+- Saved demo data belongs to this browser and is lost when its site storage is cleared. Storage must be enabled to save changes.
+- The original toolchain contains legacy dependencies. This is a learning project, not a production service.
 
 ---
 
-<sub>[Bogdan Trotsenko](https://github.com/murpiano) · [murpiano](https://github.com/murpiano) · [Telegram](https://t.me/murpiano)</sub>
+<a href="https://github.com/murpiano"><img src="resources/murpiano-signature.gif" alt="Authored by murpiano" height="95"></a>
