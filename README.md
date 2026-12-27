@@ -1,49 +1,51 @@
 # Six Cities
 
-<img src="docs/screenshot.jpg" width="100%" alt="Six Cities learning project in the browser">
+Русский&emsp;[English](README.en.md)
+
+<img src="docs/screenshot.jpg" width="100%" alt="Six Cities – учебный проект в браузере">
 
 ---
 
-Six Cities is an HTML Academy training project for the browser: compare places to stay in six European cities, explore their locations, and save favourites. Kept in my portfolio as an example of my early web development work.
+Six Cities – учебный проект HTML Academy для браузера: поиск жилья в шести европейских городах, карта предложений и избранное. Сохранён в портфолио как пример моих первых работ в веб-разработке.
 
 [![CI](https://github.com/murpiano/_six-cities/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_six-cities/actions/workflows/check.yml)
 
-[Demo](https://murpiano.github.io/_six-cities/)
+[Демонстрация](https://murpiano.github.io/_six-cities/)
 
-[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
+[Возможности](#возможности)&emsp;[Как это работает](#как-это-работает)&emsp;[Установка](#установка)&emsp;[Проверка](#проверка)&emsp;[Ограничения](#ограничения)
 
-## What you can do
+## Возможности
 
-- Switch between six cities and compare offers on an interactive map.
-- Sort places by price or rating, and open photos, amenities, host details, and nearby offers.
-- Sign in to the local demonstration and keep a list of favourites.
-- Write a review with a star rating; favourites and reviews survive a page reload.
+- Переключение между шестью городами и сравнение предложений на интерактивной карте.
+- Сортировка по цене и рейтингу, фотографии, удобства, сведения о хозяине и предложения поблизости.
+- Вход в локальную демонстрацию и список избранного.
+- Отзывы с оценкой; избранное и отзывы сохраняются после перезагрузки страницы.
 
-## How it works
+## Как это работает
 
-### Learning background
+### Учебный контекст
 
-This is the third of three projects I built at HTML Academy in 2024, written from July to September on the course [React. Complex client application development](https://htmlacademy.ru/intensive/react). Mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. HTML Academy supplied the markup, styles, and image assets; I implemented the application.
+Третий из трёх проектов, выполненных мной в HTML Academy в 2024 году. Работа велась с июля по сентябрь на курсе [«React. Разработка сложных клиентских приложений»](https://htmlacademy.ru/intensive/react). Наставник [Артур Литовко](https://htmlacademy.ru/profile/id6927) проверял pull request. Академия предоставила разметку, стили и изображения; я реализовал приложение.
 
-The reviewed original is preserved in [htmlacademy-react/2483435-six-cities-16](https://github.com/htmlacademy-react/2483435-six-cities-16). This portfolio copy includes maintenance fixes and an independent demo. The demo builds from this repository's current `main` branch.
+Проверенный наставником оригинал сохранён в [htmlacademy-react/2483435-six-cities-16](https://github.com/htmlacademy-react/2483435-six-cities-16). Эта копия содержит исправления и независимую демонстрацию, которая собирается из текущей ветки `main` этого репозитория.
 
-### Offers, maps, and saved places
+### Предложения, карта и избранное
 
-React and TypeScript render the pages. Redux Toolkit holds offers, the current city, favourites, and user state; Axios connects the data layer. Leaflet displays OpenStreetMap tiles. The demo bundles 24 fictional offers using the original image assets. A local API adapter stores favourites and reviews in browser storage.
+Страницы реализованы на React и TypeScript. Redux Toolkit хранит предложения, текущий город, избранное и состояние пользователя; Axios связывает приложение со слоем данных. Leaflet отображает карту OpenStreetMap. В демонстрацию включены 24 вымышленных предложения с исходными изображениями. Локальный адаптер API сохраняет избранное и отзывы в браузере.
 
-The demonstration works without the training API. Its notice identifies the sample data. Add `?source=api` before the URL's `#` to use the original academy API instead; its availability is outside this project's control. Hash routes keep internal pages working when refreshed on GitHub Pages.
+Демонстрация работает без учебного API; уведомление на странице обозначает примерные данные. Добавьте `?source=api` перед `#` в URL, чтобы использовать исходный API академии: его доступность не зависит от этого проекта. Маршруты с хешем позволяют обновлять внутренние страницы на GitHub Pages.
 
-## Install
+## Установка
 
-### For users
+### Для пользователей
 
-[Demo](https://murpiano.github.io/_six-cities/)
+[Демонстрация](https://murpiano.github.io/_six-cities/)
 
-Choose a city, open a place, or sign in with `guest@example.com` and `demo123` to try favourites and reviews. The interface is in English. No real account or reservation is created.
+Выберите город, откройте предложение или войдите с `guest@example.com` и `demo123`, чтобы попробовать избранное и отзывы. Интерфейс на английском языке. Настоящая учётная запись и бронирование не создаются.
 
-### For developers
+### Для разработчиков
 
-Use Node.js 22 and npm. The existing React 18 and Vite toolchain is retained.
+Используйте Node.js 22 и npm. Сохранены исходные React 18 и инструменты сборки Vite.
 
 ```bash
 git clone https://github.com/murpiano/_six-cities.git
@@ -52,16 +54,16 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:5173/_six-cities/`. To build and preview:
+Откройте `http://localhost:5173/_six-cities/`. Сборка и предварительный просмотр:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production output is `dist/`.
+Результат сборки находится в `dist/`.
 
-## Testing
+## Проверка
 
 ```bash
 npm run lint
@@ -69,16 +71,16 @@ npm test -- --run --threads false
 npm run build
 ```
 
-GitHub Actions runs lint, tests, and build for pull requests and publishes successful builds from `main` to GitHub Pages. After a successful publication it removes obsolete deployment records, keeping only the current demo.
+GitHub Actions выполняет линтер, тесты и сборку для pull request и публикует успешные сборки `main` на GitHub Pages. После успешной публикации устаревшие записи развёртываний удаляются; остаётся только текущая демонстрация.
 
-Automated tests cover local favourites, reviews, validation, and storage write failures. Browser checks cover city selection, offer pages, login, favourites, review submission, and reload persistence.
+Автоматизированные тесты проверяют локальное избранное, отзывы, валидацию и ошибки записи в хранилище. В браузере проверялись выбор города, страницы предложений, вход, избранное, отправка отзыва и сохранение после перезагрузки.
 
-## Rough edges
+## Ограничения
 
-- Listings, hosts, and reviews in the demo are examples, not real rental availability. No accommodation can be booked.
-- Map tiles require an internet connection. The original layout is designed for desktop browsers.
-- Saved demo data belongs to this browser and is lost when its site storage is cleared. Storage must be enabled to save changes.
-- The original toolchain contains legacy dependencies. This is a learning project, not a production service.
+- Объявления, хозяева и отзывы – примеры, а не реальные доступные варианты аренды. Забронировать жильё нельзя.
+- Для карты нужен интернет. Исходная вёрстка рассчитана на настольные браузеры.
+- Данные демонстрации хранятся в текущем браузере и удаляются при очистке данных сайта. Для сохранения хранилище должно быть разрешено.
+- Исходные инструменты содержат устаревшие зависимости. Это учебный проект.
 
 ---
 
